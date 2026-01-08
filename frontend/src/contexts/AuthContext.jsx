@@ -2,11 +2,11 @@ import React, { createContext, useState, useContext} from 'react'
 import axios, { HttpStatusCode } from "axios";
 import { useNavigate } from "react-router-dom";
 import httpStatus from "http-status"
-
+import server from '../environment';
 const AuthContext = createContext({});
 
 const client = axios.create({
-  baseURL: "http://localhost:8080/api/v1/user",
+  baseURL: `${server}api/v1/user`,
 });
 export const AuthContextProvider = (props) => {
   const [userData, setUserData] = useState(null); 

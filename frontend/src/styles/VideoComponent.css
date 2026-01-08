@@ -1,0 +1,179 @@
+
+/* Reset & Main Containers */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.mainContainer, .meetVideoContainer {
+    background: rgb(14, 3, 66);
+    height: 100vh;
+    width: 100vw;
+    color: white;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+/* Ensure the grid doesn't force a middle-only centering when only 1 user exists */
+.conferenceView.singleRemote {
+    display: block; /* Disable grid to allow full stretching */
+    padding: 0;
+}
+
+.conferenceView.singleRemote .remoteVideoContainer {
+    width: 100%;
+    height: 100%; /* Take full height of the videoSection */
+    max-height: 100vh;
+    aspect-ratio: auto; /* Remove the 16:9 constraint for full screen */
+    border-radius: 0;
+}
+
+.conferenceView.singleRemote video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fill the screen completely */
+}
+
+/* Ensure videoSection fills the wrapper */
+.videoSection {
+    flex: 1;
+    height: 100%;
+    overflow: hidden; /* Prevent auto-scroll for single user */
+}
+.meetUserVideo.videoOff {
+    background-color: black !important;
+    visibility: visible; 
+}
+
+.videoPausedOverlay {
+    position: absolute;
+    bottom: 140px; 
+    left: 45px;
+    z-index: 101;
+    font-size: 0.8rem;
+    color: white;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.meetingWrapper {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    height: calc(100vh - 80px);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Video Section */
+.videoSection {
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* Changed to column to support top-to-bottom flow */
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Gallery View Grid */
+.conferenceView {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    gap: 10px;
+    /* START FROM TOP LEFT */
+    align-content: start; 
+    justify-content: start;
+    grid-template-columns: repeat(auto-fit, minmax(calc(33.33% - 20px), 1fr));
+    overflow-y: auto; /* Allows scrolling if many users join */
+}
+
+.remoteVideoContainer {
+    width: 100%;
+    position: relative;
+    aspect-ratio: 16 / 9; 
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remoteVideoContainer video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Floating Local Video (Bottom Left) */
+.meetUserVideo {
+    position: absolute;
+    bottom: 95px;
+    left: 20px;
+    width: 180px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    border: 2px solid #4dabf5;
+    object-fit: cover;
+    z-index: 10;
+    background: black;
+}
+
+/* Chat Sidebar Logic */
+.chatRoom {
+    display: flex;
+    flex-direction: column;
+    background: rgb(14, 3, 66);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 1025px) {
+    .chatRoom { width: 350px; }
+}
+
+@media (max-width: 1024px) {
+    .conferenceView {
+        grid-template-columns: repeat(auto-fit, minmax(calc(50% - 20px), 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .chatRoom {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 100;
+    }
+    .conferenceView {
+        grid-template-columns: 1fr;
+    }
+    .meetUserVideo { width: 120px; bottom: 90px; left: 10px; }
+}
+
+/* Chat Internal Styling */
+.chatContainer { display: flex; flex-direction: column; height: 100%; padding: 15px; }
+.chatHeader { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
+.chattingDisplay { flex: 1; overflow-y: auto; padding: 10px 0; }
+.messageItem { background: rgba(255, 255, 255, 0.07); padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; }
+.messageSender { font-size: 0.75rem; font-weight: bold; color: #4dabf5; }
+.chattingArea { display: flex; gap: 8px; padding-top: 10px; }
+
+/* Control Bar */
+.buttonContainers {
+    height: 80px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 110;
+}
+
+.controlBtn { color: white !important; background: rgba(255, 255, 255, 0.1) !important; }
+.endCall { background: #f44336 !important; }
+
+/* Lobby Styling */
+.lobbyContainer { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 20px; }
+.lobbyInput { background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; margin-bottom: 20px; color: black; }
+.lobbyVideo video { width: 100%; max-width: 460px; border-radius: 12px; border: 3px solid #4dabf5; }

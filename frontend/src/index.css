@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.landingPageContainer {
+  width: 100vw;
+  min-height: 100vh; /* Changed from height to min-height for mobile content growth */
+  background: url("/background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  overflow-x: hidden;
+}
+
+.landingPageContainer nav {
+  padding-inline: 1.2rem;
+  padding-block: 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.landingPageContainer nav h2 {
+  font-weight: 500;
+  font-size: 1.8rem;
+}
+
+.landingPageContainer nav .navlist {
+  display: flex;
+  gap: 1.6rem;
+  cursor: pointer;
+}
+
+/* Landing Main Section */
+.landingMainContainer {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 3rem;
+  height: 80vh;
+  align-items: center;
+}
+
+.landingMainContainer h1 {
+  font-size: 3rem;
+  font-weight: 500;
+}
+
+.landingMainContainer p {
+  font-size: 2rem;
+  font-weight: 200;
+}
+
+.landingMainContainer > div:nth-child(1) div[role="button"] {
+  background-color: #FF9839;
+  width: fit-content;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+
+.landingMainContainer > div:nth-child(1) div[role="button"] a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.7rem;
+}
+
+.landingMainContainer > div:nth-child(2) img {
+  height: 80vh;
+  width: auto;
+}
+
+/* Meet Container Section */
+.meetContainer {
+  display: flex;
+  padding-inline: 20px;
+  height: 80vh;
+  gap: 10vh;
+  justify-content: center;
+}
+
+.leftPanel, .rightPanel {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.rightPanel > img {
+  width: 30vw;
+  height: auto;
+  border-radius: 20px;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* Tablet & Mobile (Below 1024px) */
+@media (max-width: 1024px) {
+  .landingMainContainer h1 {
+    font-size: 2.5rem;
+  }
+  .landingMainContainer p {
+    font-size: 1.5rem;
+  }
+}
+
+/* Mobile Devices (Below 768px) */
+@media (max-width: 768px) {
+  /* Hide the large decorative images on mobile */
+  .landingMainContainer > div:nth-child(2),
+  .rightPanel {
+    display: none;
+  }
+
+  .landingMainContainer, .meetContainer {
+    flex-direction: column;
+    height: auto; /* Allow content to dictate height */
+    padding-block: 4rem;
+    padding-inline: 1.5rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .landingMainContainer h1 {
+    font-size: 2.2rem;
+  }
+
+  .landingMainContainer p {
+    font-size: 1.2rem;
+  }
+
+  .landingMainContainer > div:nth-child(1) div[role="button"] {
+    margin-inline: auto; /* Center button */
+  }
+
+  .navlist {
+    display: none; /* Usually hidden on mobile in favor of a burger menu */
+  }
+
+  .leftPanel {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Extra Small Screens (Below 480px) */
+@media (max-width: 480px) {
+  .landingPageContainer nav h2 {
+    font-size: 1.4rem;
+  }
+  .landingMainContainer h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* --- HOME COMPONENT RESPONSIVE ADDITIONS --- */
+
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: white; /* Or your preferred color */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Tablet & Mobile Adjustments */
+@media (max-width: 1024px) {
+  .meetContainer {
+    gap: 5vh;
+  }
+  .leftPanel h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Navigation Bar Responsive */
+  .navBar {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .navBar h1 {
+    font-size: 1.5rem;
+  }
+
+  /* Hide the p tag "History" next to the icon on small screens to save space */
+  .navBar p {
+    display: none;
+  }
+
+  /* Meeting Container Responsive */
+  .meetContainer {
+    flex-direction: column-reverse; /* Put input above the image area or just stack */
+    height: auto;
+    padding-block: 2rem;
+    text-align: center;
+  }
+
+  /* Hide Right Panel Image on Mobile as per your requirement */
+  .rightPanel {
+    display: none;
+  }
+
+  .leftPanel {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .leftPanel h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Stack TextField and Button on very small screens */
+  .leftPanel div[style*="flex"] {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .leftPanel .MuiTextField-root {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .leftPanel .MuiButton-root {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* Extra Small Screens */
+@media (max-width: 480px) {
+  .navBar h1 {
+    font-size: 1.2rem;
+  }
+  .leftPanel h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* --- HISTORY COMPONENT RESPONSIVE ADDITIONS --- */
+
+.historyContainer {
+  display: grid;
+  gap: 1.5rem;
+  /* Default: 3 columns for laptop */
+  grid-template-columns: repeat(3, 1fr); 
+  padding-bottom: 2rem;
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 1024px) {
+  .historyContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
+  .historyContainer {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .historyContainer .MuiCard-root {
+    width: 100%;
+  }
+}
